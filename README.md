@@ -1,137 +1,61 @@
-🔍 Edge Detector — Android + OpenCV (C++) + OpenGL ES + TypeScript
+cat > README.md << 'EOF'
+# 🔍 Edge Detector — Android + OpenCV (C++) + OpenGL ES + TypeScript
 
-A real-time edge detection system demonstrating integration of the Android Camera2 API, OpenCV (C++), OpenGL ES 2.0, JNI, and a TypeScript web viewer.
-Built as an R&D-focused project emphasizing native performance, image processing, and modular architecture.
+A real-time edge detection system built using **Android Camera2 API**, **OpenCV (C++)**, **JNI**, **OpenGL ES 2.0**, and a **TypeScript web viewer**.  
+This project showcases native image processing, GPU rendering, and cross-platform integration as part of an R&D-focused assignment.
 
-🚀 Features Overview
-📱 Android Application
+## 🚀 Features Implemented
 
-Real-time camera feed using Camera2 API
+### 📱 Android Application
+- Real-time camera feed using **Camera2 API**
+- Native image processing in **C++ (OpenCV)**
+- **Canny Edge Detection** with Gaussian blur
+- Hardware-accelerated rendering using **OpenGL ES 2.0**
+- Toggle between **raw feed ↔ edge-detected output**
+- Real-time **FPS counter**
+- Optimized **YUV420** image pipeline
 
-Native C++ edge detection (Gaussian → Canny) via JNI
+### 🌐 TypeScript Web Viewer
+- HTML5 Canvas-based frame rendering
+- Accepts **base64** images from Android output
+- Supports file uploads (PNG/JPG)
+- Displays resolution, FPS & processing stats
+- Clean, modular TypeScript project structure
 
-GPU-accelerated rendering using OpenGL ES 2.0
+## 🧠 System Architecture
+Camera2 → JNI → C++ (OpenCV) → OpenGL ES (GPU Render) → Android Screen → Web Viewer (Base64)
 
-Toggle: Raw feed ↔ Edge-detected output
+## 🔧 Processing Pipeline
+1. Capture YUV420 frame  
+2. Pass Y-channel to C++ via JNI  
+3. OpenCV: Gaussian + Canny  
+4. Return grayscale edges  
+5. Render via OpenGL ES  
+6. Export optional base64 frame  
 
-FPS counter (processing + rendering performance)
+## 📂 Project Structure
+project/app/java → Camera2 + JNI + GLRenderer  
+project/app/cpp → OpenCV C++ edge processor  
+project/web → TypeScript web viewer  
 
-Optimized YUV420 pipeline
+## ⚙️ Setup Instructions
 
-🌐 TypeScript Web Viewer
+### Android
+- Install Android Studio + NDK  
+- Download OpenCV Android SDK and extract as `opencv-sdk/`  
+- Open in Android Studio and build  
 
-Displays frames via HTML5 Canvas
+### Web Viewer
+cd web  
+npm install  
+npm run build  
+npm run serve  
 
-Accepts base64-encoded processed frames
+## 📊 Performance
+- 15–30 FPS  
+- 20–50ms per frame  
 
-File uploader + stats panel
-
-Clean, modular TypeScript architecture
-
-🧠 High-Level Architecture
-Camera2 → JNI → C++ (OpenCV) → OpenGL ES (GPU Render) → Screen
-                                              ↓
-                                        Export Frame
-                                              ↓
-                                   TypeScript Web Viewer
-
-🔧 Processing Pipeline
-
-Camera2 captures YUV420 frame
-
-JNI passes Y channel to C++
-
-OpenCV performs:
-
-Gaussian blur (5×5)
-
-Canny edge detection (50,150)
-
-Frame returned as grayscale buffer
-
-OpenGL ES renders as texture
-
-Optional: Export as base64 for Web Viewer
-
-📁 Project Structure
-project/
-├── app/                   # Android app (Java/Kotlin + C++)
-│   ├── java/com/...       # Camera2, GLRenderer, JNI interface
-│   ├── cpp/               # OpenCV C++ edge processor
-│   └── res/               # UI
-├── web/                   # TypeScript web viewer
-│   ├── src/               # Frame viewer + stats panel
-│   └── index.html         # UI
-└── README.md
-
-⚙️ Setup Instructions
-Android
-
-Install Android Studio + NDK
-
-Download OpenCV Android SDK
-
-Place it as:
-
-opencv-sdk/sdk/native/jni/
-
-
-Open the project in Android Studio
-
-Build native libs using CMake
-
-Run on physical device (recommended)
-
-Web Viewer
-cd web
-npm install
-npm run build
-npm run serve
-
-📊 Performance
-
-FPS: ~15–30 depending on device
-
-Processing Time: ~20–50 ms/frame
-
-Pipeline: Near zero-copy where possible
-
-🎮 Usage
-Android App
-
-Launch → Grant Camera Permission
-
-Real-time edges shown instantly
-
-Use Toggle Mode to switch feed
-
-FPS shown at runtime
-
-Web Viewer
-
-Click Load Sample Frame
-
-Or Upload Image
-
-Or paste base64 frame
-
-🧪 Tech Summary (for reviewers)
-Component	Technology
-Camera Input	Android Camera2 API
-Native Processing	OpenCV C++ (JNI)
-Rendering	OpenGL ES 2.0 (Shaders)
-Web Viewer	TypeScript + Canvas
-Architecture	Modular (Android + Native + Web)
-🚀 Future Enhancements
-
-WebSocket real-time streaming
-
-Adjustable Canny thresholds (UI sliders)
-
-Video recording
-
-GLSL shader filters (sobel, invert, motion blur)
-
-👤 Author
-
-R&D Intern Assignment — Yashwardhan Singh
+## 👤 Author
+Yashwardhan Singh  
+R&D Intern Assignment
+EOF
